@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Word Scramble</title>
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --bg: #1f3326; --accent: #e2b04a; }</style>
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game" aria-label="Word Scramble game area"></canvas>
+
+    <div class="topbar">
+      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+    </div>
+
+    <!-- Menu / pausa / fine partita -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-content">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-text"></p>
+        <div id="overlay-choices"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
+  <script>window.PP_INFO = {"howToPlay": "Tap the letter tiles to spell a word and press Enter. Words must have at least three letters and be in the dictionary. In Timed mode, find a word that uses all the tiles before the clock runs out to reach the next round.", "controls": [{"input": "Tap tiles", "action": "Add or remove letters"}, {"input": "Type letters", "action": "Spell with the keyboard"}, {"input": "Enter / Backspace", "action": "Submit or delete a letter"}, {"input": "Space", "action": "Shuffle the tiles"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["Shuffle often: a new order makes new words jump out.", "Look for endings like -ed, -er, -ing and plurals with -s.", "Find the full-length word early, then hunt for short ones.", "Short words add up, but a six-letter word is worth five times a three-letter one."]};</script>
+  <script src="kit.js"></script>
+  <script src="art.js"></script>
+  <script src="dict.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

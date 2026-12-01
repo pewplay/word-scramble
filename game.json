@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Word Scramble",
+  "description": "Unscramble wooden letter tiles to find the hidden word and every shorter word inside it, against the clock. Free word game in your browser.",
+  "about": "Word Scramble deals a row of wooden letter tiles onto a green baize table. The letters spell a hidden word of five, six or seven letters, all mixed up. Tap the tiles to build words, then press Enter to check them against a dictionary of more than eighty thousand English words.\n\nEvery word of three letters or more counts, and longer words are worth far more points. A notepad beside the table shows a dash for every word that can be made from the tiles, so you always know how many are left to find, and it reveals the ones you missed at the end of the round.\n\nIn Timed mode each round lasts two and a half minutes, and you must find at least one word that uses every tile to move on to the next round. Relaxed mode has no clock at all: play at your own pace and reveal the answers whenever you are ready.",
+  "howToPlay": "Tap the letter tiles to spell a word and press Enter. Words must have at least three letters and be in the dictionary. In Timed mode, find a word that uses all the tiles before the clock runs out to reach the next round.",
+  "controls": [
+    {
+      "input": "Tap tiles",
+      "action": "Add or remove letters"
+    },
+    {
+      "input": "Type letters",
+      "action": "Spell with the keyboard"
+    },
+    {
+      "input": "Enter / Backspace",
+      "action": "Submit or delete a letter"
+    },
+    {
+      "input": "Space",
+      "action": "Shuffle the tiles"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause"
+    }
+  ],
+  "tips": [
+    "Shuffle often: a new order makes new words jump out.",
+    "Look for endings like -ed, -er, -ing and plurals with -s.",
+    "Find the full-length word early, then hunt for short ones.",
+    "Short words add up, but a six-letter word is worth five times a three-letter one."
+  ],
+  "faq": [
+    {
+      "question": "Is Word Scramble free to play?",
+      "answer": "Yes. Word Scramble is free and runs in your browser, with no download or account."
+    },
+    {
+      "question": "Which words are accepted?",
+      "answer": "Any English word of three letters or more from the built-in dictionary, including plurals and verb forms. Proper names and offensive words are not included."
+    },
+    {
+      "question": "What does the notepad show?",
+      "answer": "One line for every word that can be made from the tiles. Words you find are written in; the rest are revealed at the end of the round."
+    }
+  ],
+  "category": "Word",
+  "tags": [
+    "word",
+    "anagram",
+    "scramble",
+    "vocabulary",
+    "puzzle"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.jpg",
+  "screenshots": [
+    "screenshots/1.jpg",
+    "screenshots/2.jpg",
+    "screenshots/3.jpg"
+  ],
+  "added": "2026-12-01",
+  "draft": false
+}
