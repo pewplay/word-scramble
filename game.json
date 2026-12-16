@@ -1,8 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Word Scramble",
-  "description": "Unscramble wooden letter tiles to find the hidden word and every shorter word inside it, against the clock. Free word game in your browser.",
-  "about": "Word Scramble deals a row of wooden letter tiles onto a green baize table. The letters spell a hidden word of five, six or seven letters, all mixed up. Tap the tiles to build words, then press Enter to check them against the PewPlay word list of more than twenty-four thousand common English words.\n\nEvery word of three letters or more counts, and longer words are worth far more points. A notepad beside the table shows a dash for every word that can be made from the tiles, so you always know how many are left to find, and it reveals the ones you missed at the end of the round.\n\nIn Timed mode each round lasts two and a half minutes, and you must find at least one word that uses every tile to move on to the next round. Relaxed mode has no clock at all: play at your own pace and reveal the answers whenever you are ready.",
+  "description": "Unscramble wooden letter tiles on a café table to find the hidden word and every shorter word inside it, against the clock. Free word game in your browser.",
+  "about": "Word Scramble deals a row of wooden letter tiles onto a teal café table, next to a paper notepad. The letters spell a hidden word of five, six or seven letters, all mixed up. Tap the tiles to build words, then press Enter to check them against the PewPlay word list of more than twenty-four thousand common English words.\n\nEvery word of three letters or more counts, and longer words are worth far more points. A notepad beside the table shows a dash for every word that can be made from the tiles, so you always know how many are left to find, and it reveals the ones you missed at the end of the round.\n\nIn Timed mode each round lasts two and a half minutes, and you must find at least one word that uses every tile to move on to the next round. Relaxed mode has no clock at all: play at your own pace and reveal the answers whenever you are ready.",
   "howToPlay": "Tap the letter tiles to spell a word and press Enter. Words must have at least three letters and be in the dictionary. In Timed mode, find a word that uses all the tiles before the clock runs out to reach the next round.",
   "controls": [
     {
@@ -22,8 +22,12 @@
       "action": "Shuffle the tiles"
     },
     {
+      "input": "Red button, top right",
+      "action": "Fullscreen on/off, also from the menu"
+    },
+    {
       "input": "Esc",
-      "action": "Clear the word, then pause"
+      "action": "Clear the word, then pause (in fullscreen, Esc leaves fullscreen)"
     }
   ],
   "tips": [

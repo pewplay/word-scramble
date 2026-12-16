@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0a0f">
+  <meta name="theme-color" content="#f6ead2">
   <title>Word Scramble</title>
   <script src="ui/pewplay-theme.js"></script>
   <link rel="stylesheet" href="ui/pewplay-ui.css">
@@ -12,24 +12,26 @@
 <body>
   <main id="app">
     <section id="play" class="hidden" aria-label="Word Scramble game">
-      <header id="head">
-        <div id="score-box">
-          <div id="score-line">0</div>
-          <div id="round-line">Round 1</div>
+      <div id="hud-mode" class="hidden">
+        <div class="mode-name" id="hud-mode-name">Timed</div>
+        <div class="mode-sub" id="hud-mode-sub">6 letters · café table</div>
+      </div>
+      <div id="scoreboard" class="hidden" aria-live="off">
+        <div class="sb-side left">
+          <div class="sb-name">Score</div>
+          <div class="sb-score" id="score-line">0</div>
+          <div class="sb-off" id="round-line">Round 1</div>
         </div>
-        <div id="timer-box">
-          <div id="timer-line">2:30</div>
-          <div id="goal-line"></div>
+        <div class="sb-mid">
+          <div class="sb-status" id="timer-line">2:30</div>
+          <div class="sb-label" id="goal-line"></div>
         </div>
-        <div class="topbar">
-          <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
-          </button>
-          <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
+        <div class="sb-side right">
+          <div class="sb-name">Words</div>
+          <div class="sb-score" id="words-line">0/0</div>
+          <div class="sb-off">on the notepad</div>
         </div>
-      </header>
+      </div>
       <div id="table">
         <aside id="notepad" aria-label="Words to find">
           <div id="note-head">0 / 0 words</div>
@@ -50,10 +52,22 @@
       </div>
     </section>
 
+    <div class="topbar">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-pause" class="pp-iconbtn hidden" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
     <section id="start" class="pp-start" aria-labelledby="start-title">
       <div class="pp-start-inner">
         <header class="pp-start-head">
-          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#1f3a28"/><g fill="#e8c88f"><rect x="7" y="8" width="17" height="17" rx="4" transform="rotate(-8 15 16)"/><rect x="28" y="7" width="17" height="17" rx="4" transform="rotate(7 36 15)"/><rect x="8" y="28" width="17" height="17" rx="4" transform="rotate(6 16 36)"/><rect x="28" y="28" width="17" height="17" rx="4" fill="#e2b04a" transform="rotate(-6 36 36)"/></g><g fill="#3a2210" font-family="Georgia,serif" font-weight="800" font-size="12" text-anchor="middle"><text x="15" y="21">W</text><text x="36" y="20">O</text><text x="16" y="41">R</text><text x="36" y="41">D</text></g></svg>
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#14665e"/><g fill="#e8c88f"><rect x="7" y="8" width="17" height="17" rx="4" transform="rotate(-8 15 16)"/><rect x="28" y="7" width="17" height="17" rx="4" transform="rotate(7 36 15)"/><rect x="8" y="28" width="17" height="17" rx="4" transform="rotate(6 16 36)"/><rect x="28" y="28" width="17" height="17" rx="4" fill="#d8453a" transform="rotate(-6 36 36)"/></g><g fill="#3a2210" font-family="Georgia,serif" font-weight="800" font-size="12" text-anchor="middle"><text x="15" y="21">W</text><text x="36" y="20">O</text><text x="16" y="41">R</text><text x="36" y="41">D</text></g></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Word Scramble</h1>
             <p class="pp-start-lead">Unscramble the wooden letter tiles to find the hidden word, and every shorter word along the way.</p>
@@ -69,13 +83,13 @@
         </div>
         <div class="pp-modes">
           <article class="pp-mode">
-            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#1f3a28"/><rect x="18" y="66" width="124" height="9" rx="4" fill="#7a4a22"/><g fill="#e8c88f"><rect x="24" y="30" width="32" height="32" rx="6" transform="rotate(-7 40 46)"/><rect x="64" y="26" width="32" height="32" rx="6" transform="rotate(5 80 42)"/><rect x="104" y="30" width="32" height="32" rx="6" fill="#e2b04a" transform="rotate(-4 120 46)"/></g><circle cx="80" cy="14" r="8" fill="none" stroke="#ffe9b8" stroke-width="3"/><path d="M80 9v5l4 3" stroke="#ffe9b8" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#14665e"/><rect x="18" y="66" width="124" height="9" rx="4" fill="#7a4a22"/><g fill="#e8c88f"><rect x="24" y="30" width="32" height="32" rx="6" transform="rotate(-7 40 46)"/><rect x="64" y="26" width="32" height="32" rx="6" transform="rotate(5 80 42)"/><rect x="104" y="30" width="32" height="32" rx="6" fill="#d8453a" transform="rotate(-4 120 46)"/></g><g fill="#3a2210" font-family="Georgia,serif" font-weight="800" font-size="17" text-anchor="middle"><text x="40" y="52">T</text><text x="80" y="48">I</text><text x="120" y="52" fill="#fff6df">M</text></g><circle cx="80" cy="14" r="8" fill="none" stroke="#ffe9b8" stroke-width="3"/><path d="M80 9v5l4 3" stroke="#ffe9b8" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
             <h2 class="pp-mode-title">Timed</h2>
             <p class="pp-mode-text">2½ minutes per round. Find a word that uses every tile to reach the next round.</p>
             <button id="btn-timed" class="pp-btn primary" type="button">Deal the tiles</button>
           </article>
           <article class="pp-mode">
-            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#1f3a28"/><rect x="18" y="66" width="124" height="9" rx="4" fill="#7a4a22"/><g fill="#e8c88f"><rect x="24" y="30" width="32" height="32" rx="6" transform="rotate(6 40 46)"/><rect x="64" y="26" width="32" height="32" rx="6" fill="#e2b04a" transform="rotate(-5 80 42)"/><rect x="104" y="30" width="32" height="32" rx="6" transform="rotate(7 120 46)"/></g><rect x="58" y="6" width="44" height="12" rx="6" fill="#fbf6e2"/><path d="M64 12h32" stroke="#c8b89a" stroke-width="3" stroke-linecap="round"/></svg>
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#14665e"/><rect x="18" y="66" width="124" height="9" rx="4" fill="#7a4a22"/><g fill="#e8c88f"><rect x="24" y="30" width="32" height="32" rx="6" transform="rotate(6 40 46)"/><rect x="64" y="26" width="32" height="32" rx="6" fill="#d8453a" transform="rotate(-5 80 42)"/><rect x="104" y="30" width="32" height="32" rx="6" transform="rotate(7 120 46)"/></g><g fill="#3a2210" font-family="Georgia,serif" font-weight="800" font-size="17" text-anchor="middle"><text x="40" y="52">C</text><text x="80" y="48" fill="#fff6df">A</text><text x="120" y="52">F</text></g><rect x="58" y="6" width="44" height="12" rx="6" fill="#fbf6e2"/><path d="M64 12h32" stroke="#c8b89a" stroke-width="3" stroke-linecap="round"/></svg>
             <h2 class="pp-mode-title">Relaxed</h2>
             <p class="pp-mode-text">No clock at all. Hunt for words at your own pace and reveal the answers when you are ready.</p>
             <button id="btn-relaxed" class="pp-btn primary" type="button">Deal the tiles</button>
@@ -88,7 +102,7 @@
     <div id="overlay" class="pp-overlay hidden">
       <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
         <div class="pp-head">
-          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#1f3a28"/><g fill="#e8c88f"><rect x="7" y="8" width="17" height="17" rx="4" transform="rotate(-8 15 16)"/><rect x="28" y="7" width="17" height="17" rx="4" transform="rotate(7 36 15)"/><rect x="8" y="28" width="17" height="17" rx="4" transform="rotate(6 16 36)"/><rect x="28" y="28" width="17" height="17" rx="4" fill="#e2b04a" transform="rotate(-6 36 36)"/></g><g fill="#3a2210" font-family="Georgia,serif" font-weight="800" font-size="12" text-anchor="middle"><text x="15" y="21">W</text><text x="36" y="20">O</text><text x="16" y="41">R</text><text x="36" y="41">D</text></g></svg>
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#14665e"/><g fill="#e8c88f"><rect x="7" y="8" width="17" height="17" rx="4" transform="rotate(-8 15 16)"/><rect x="28" y="7" width="17" height="17" rx="4" transform="rotate(7 36 15)"/><rect x="8" y="28" width="17" height="17" rx="4" transform="rotate(6 16 36)"/><rect x="28" y="28" width="17" height="17" rx="4" fill="#d8453a" transform="rotate(-6 36 36)"/></g><g fill="#3a2210" font-family="Georgia,serif" font-weight="800" font-size="12" text-anchor="middle"><text x="15" y="21">W</text><text x="36" y="20">O</text><text x="16" y="41">R</text><text x="36" y="41">D</text></g></svg>
           <div id="ov-title" class="pp-eyebrow"></div>
           <h1 id="ov-name" class="pp-title">Word Scramble</h1>
         </div>

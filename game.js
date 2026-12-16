@@ -18,6 +18,9 @@
   const els = {
     start: $('start'), play: $('play'), overlay: $('overlay'),
     score: $('score-line'), round: $('round-line'), timer: $('timer-line'), goal: $('goal-line'),
+    words: $('words-line'), hudMode: $('hud-mode'), scoreboard: $('scoreboard'),
+    hudModeName: $('hud-mode-name'), hudModeSub: $('hud-mode-sub'),
+    btnFs: $('btn-fullscreen'), btnPause: $('btn-pause'),
     noteHead: $('note-head'), noteList: $('note-list'), board: $('board'),
     msg: $('msg'), answer: $('answer'), rack: $('rack'),
     btnShuffle: $('btn-shuffle'), btnClear: $('btn-clear'), btnEnter: $('btn-enter'),
@@ -170,18 +173,21 @@
     }
   }
   function paintHead() {
+    els.hudModeName.textContent = mode === 0 ? 'Timed' : 'Relaxed';
+    els.hudModeSub.textContent = LENS[lenIdx] + ' letters · café table';
+    els.words.textContent = G.found.length + '/' + G.all.length;
     els.score.textContent = G.score;
     els.round.textContent = 'Round ' + G.round;
     if (mode === 0) {
       const m = Math.floor(G.time / 60), s = Math.floor(G.time % 60);
       els.timer.textContent = m + ':' + String(s).padStart(2, '0');
       els.timer.classList.toggle('low', G.time < 20 && !G.reveal);
-      els.goal.textContent = G.reveal ? '' : G.gotFull ? 'Next round unlocked ✓'
+      els.goal.textContent = G.reveal ? '' : G.gotFull ? 'Next round unlocked'
         : 'Find a ' + G.root.length + '-letter word';
     } else {
       els.timer.textContent = '∞';
       els.timer.classList.remove('low');
-      els.goal.textContent = G.reveal ? '' : 'Relaxed: no clock';
+      els.goal.textContent = G.reveal ? '' : 'No clock';
     }
   }
   function paintButtons() {
@@ -273,6 +279,9 @@
     store.set('played', store.get('played', 0) + 1);
     els.start.classList.add('hidden');
     els.play.classList.remove('hidden');
+    els.hudMode.classList.remove('hidden');
+    els.scoreboard.classList.remove('hidden');
+    els.btnPause.classList.remove('hidden');
     els.overlay.classList.add('hidden');
     paintAll();
     if (!tickId) { lastTick = performance.now(); tickId = requestAnimationFrame(tick); }
@@ -288,6 +297,9 @@
     playing = false; overlayKind = null;
     els.overlay.classList.add('hidden');
     els.play.classList.add('hidden');
+    els.hudMode.classList.add('hidden');
+    els.scoreboard.classList.add('hidden');
+    els.btnPause.classList.add('hidden');
     els.start.classList.remove('hidden');
     paintStart();
   }
@@ -334,8 +346,35 @@
     e.currentTarget.blur();
   });
 
+  // ── fullscreen: red button inside the game, menu included ──
+  // iPhone Safari has no element fullscreen: the button stays hidden.
+  // If the request is refused (iframe without allowfullscreen) it hides.
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    const el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { els.btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) els.btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  els.btnFs.addEventListener('click', e => {
+    e.currentTarget.blur();
+    try {
+      let pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        const el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(() => els.btnFs.classList.add('hidden'));
+    } catch (err) { els.btnFs.classList.add('hidden'); }
+  });
+
   document.addEventListener('keydown', e => {
     if (e.code === 'Escape') {
+      if (fsElement()) return; // Esc leaves fullscreen, it must not pause
       if (overlayKind === 'pause') closePanel();
       else if (playing && G && G.answer.length && !overlayKind && !G.reveal) { G.answer = []; paintTiles(); }
       else pause();
