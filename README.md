@@ -2,7 +2,7 @@
 
 ▶ **[Play Word Scramble on PewPlay](https://www.pewplay.com/word-scramble/)** — free, in your browser, no download.
 
-Unscramble wooden letter tiles to find the hidden word and every shorter word inside it, against the clock. Free word game in your browser.
+Unscramble wooden letter tiles on a café table to find the hidden word and every shorter word inside it, against the clock. Free word game in your browser.
 
 ## How to play
 
@@ -14,7 +14,8 @@ Tap the letter tiles to spell a word and press Enter. Words must have at least t
 | Type letters | Spell with the keyboard |
 | Enter / Backspace | Submit or delete a letter |
 | Space | Shuffle the tiles |
-| Esc | Clear the word, then pause |
+| Red button, top right | Fullscreen on/off, also from the menu |
+| Esc | Clear the word, then pause (in fullscreen, Esc leaves fullscreen) |
 
 ## Run it locally
 
