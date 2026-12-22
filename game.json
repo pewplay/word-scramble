@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Word Scramble",
-  "description": "Unscramble wooden letter tiles on a café table to find the hidden word and every shorter word inside it, against the clock. Free word game in your browser.",
+  "seoTitle": "Word Scramble: Free Online Anagram Word Game",
+  "description": "Word Scramble is a free online word game: unscramble letter tiles to find the hidden word and every shorter one, timed or relaxed.",
   "about": "Word Scramble deals a row of wooden letter tiles onto a teal café table, next to a paper notepad. The letters spell a hidden word of five, six or seven letters, all mixed up. Tap the tiles to build words, then press Enter to check them against the PewPlay word list of more than twenty-four thousand common English words.\n\nEvery word of three letters or more counts, and longer words are worth far more points. A notepad beside the table shows a dash for every word that can be made from the tiles, so you always know how many are left to find, and it reveals the ones you missed at the end of the round.\n\nIn Timed mode each round lasts two and a half minutes, and you must find at least one word that uses every tile to move on to the next round. Relaxed mode has no clock at all: play at your own pace and reveal the answers whenever you are ready.",
-  "howToPlay": "Tap the letter tiles to spell a word and press Enter. Words must have at least three letters and be in the dictionary. In Timed mode, find a word that uses all the tiles before the clock runs out to reach the next round.",
+  "howToPlay": "The goal of Word Scramble is to make as many words as you can from a set of mixed-up letter tiles. The letters hide a word of five, six or seven letters. Tap tiles or type, then press Enter to submit. Every accepted word needs at least three letters and must appear in the word list. Space shuffles the tiles.\n\nLonger words are worth far more points. A notepad shows a dash for every possible word and reveals the missed ones when the round ends. Timed mode lasts two and a half minutes per round, and you need at least one word using every tile to advance. Relaxed mode has no clock, so you can reveal the answers whenever you are ready.",
   "controls": [
     {
       "input": "Tap tiles",
@@ -37,6 +38,14 @@
     "Short words add up, but a six-letter word is worth five times a three-letter one."
   ],
   "faq": [
+    {
+      "question": "How do you play Word Scramble?",
+      "answer": "Unscramble the letter tiles to form words of three or more letters and press Enter to check each one. Find as many as possible, including one that uses every tile."
+    },
+    {
+      "question": "Is there a time limit in Word Scramble?",
+      "answer": "Only in Timed mode, where each round lasts two and a half minutes. Relaxed mode has no clock, letting you search at your own pace and reveal answers when ready."
+    },
     {
       "question": "Is Word Scramble free to play?",
       "answer": "Yes. Word Scramble is free and runs in your browser, with no download or account."
